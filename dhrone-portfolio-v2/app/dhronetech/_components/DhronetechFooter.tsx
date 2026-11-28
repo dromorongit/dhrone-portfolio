@@ -1,4 +1,7 @@
+'use client'
+
 import Link from 'next/link'
+import { useState } from 'react'
 import { FaLinkedin, FaYoutube, FaFacebook, FaTwitter, FaInstagram } from 'react-icons/fa'
 import LogoMark from '@/app/dhronetech/_components/LogoMark'
 import { dhronetechContent } from '@/app/data/dhronetech'
@@ -12,6 +15,7 @@ const socialIcons = {
 }
 
 export default function DhronetechFooter() {
+  const [logoMissing, setLogoMissing] = useState(false)
   const validSocialLinks = dhronetechContent.footer.socialLinks.filter((s) => s.href && s.href.length > 0)
 
   return (
@@ -19,8 +23,25 @@ export default function DhronetechFooter() {
       <div className="dt-container-lg py-16 lg:py-24">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16">
           <div className="md:col-span-4">
-            <Link href="/dhronetech" className="flex items-center gap-2 mb-8" aria-label="DhroneTech Solutions Home">
-              <LogoMark size="lg" tone="onDark" />
+            <Link href="/dhronetech" className="flex flex-col items-start gap-3 mb-8" aria-label="DhroneTech Solutions Home">
+              {logoMissing ? (
+                <LogoMark size="lg" tone="onDark" />
+              ) : (
+                <>
+                  <span className="inline-flex items-center justify-center bg-white rounded-[14px] p-2 h-[72px]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/images/dhronetech/logo.jpg"
+                      alt="DhroneTech Solutions"
+                      onError={() => setLogoMissing(true)}
+                      style={{ height: 56, width: 'auto', objectFit: 'contain', display: 'block' }}
+                    />
+                  </span>
+                  <p className="text-[11px] font-medium uppercase tracking-widest text-white/85 leading-none">
+                    INNOVATE &bull; BUILD &bull; TRANSFORM
+                  </p>
+                </>
+              )}
             </Link>
             <p className="text-[var(--dt-text-muted)] text-base leading-relaxed max-w-xs">
               We build, manage and grow digital solutions that help businesses operate smarter, compete better and achieve more.
