@@ -38,17 +38,17 @@ export default function ServicesSection() {
       id="services"
       className="dt-section relative overflow-hidden"
       style={{
-        background: 'linear-gradient(180deg, var(--dt-surface-light) 0%, white 50%, white 100%)',
+        background: 'linear-gradient(180deg, var(--dt-surface-light) 0%, white 100%)',
         padding: 'clamp(40px, 4vw, 56px) 0',
       }}
       aria-labelledby="services-title"
     >
       <div
-        className="absolute right-0 top-1/2 -translate-y-1/2 w-[400px] h-[400px] lg:w-[500px] lg:h-[500px] rounded-full blur-3xl pointer-events-none"
-        style={{ background: 'rgba(31, 91, 255, 0.08)' }}
+        className="absolute -right-24 top-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(31, 91, 255, 0.10) 0%, rgba(31, 91, 255, 0.04) 35%, transparent 70%)' }}
         aria-hidden="true"
       />
-      <div className="relative" style={{ maxWidth: 1600, margin: '0 auto', padding: '0 clamp(20px, 4.5vw, 62px)' }}>
+      <div className="relative" style={{ maxWidth: 1600, margin: '0 auto', padding: '0 var(--dt-gutter)' }}>
         <div
           className="grid lg:grid-cols-[minmax(300px,340px)_minmax(0,1fr)] gap-8 items-start min-w-0 w-full"
           style={{ columnGap: 'clamp(20px, 2vw, 28px)' }}
@@ -89,7 +89,7 @@ export default function ServicesSection() {
                 fontSize: 'clamp(0.95rem, 1.2vw, 1.05rem)',
                 lineHeight: 1.5,
                 color: '#5B6785',
-                maxWidth: '21rem',
+                maxWidth: '20rem',
                 marginTop: '16px',
                 marginBottom: '24px',
               }}
@@ -135,7 +135,10 @@ export default function ServicesSection() {
                     display: 'flex',
                     flexDirection: 'column',
                     alignItems: 'center',
+                    justifyContent: 'flex-start',
+                    textAlign: 'center',
                     minWidth: 0,
+                    width: '100%',
                     background: '#fff',
                     border: '1px solid rgba(31, 91, 255, 0.10)',
                     borderRadius: '20px',
@@ -145,14 +148,18 @@ export default function ServicesSection() {
                 >
                   <div
                     className="flex items-center justify-center min-w-0"
-                    style={{ width: '44px', height: '44px', borderRadius: '50%', background: bg, marginBottom: '0px' }}
+                    style={{ width: '100%', height: '44px', marginBottom: '0px' }}
                   >
-                    <Icon size={22} style={{ color: fg }} />
+                    <div
+                      style={{ width: '44px', height: '44px', borderRadius: '50%', background: bg, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                    >
+                      <Icon size={22} style={{ color: fg }} />
+                    </div>
                   </div>
-                  <h3 style={{ fontSize: '15px', fontWeight: 700, lineHeight: 1.25, color: '#0B1530', marginTop: '12px', marginBottom: 0, textWrap: 'balance' }}>
+                  <h3 style={{ width: '100%', minWidth: 0, textAlign: 'center', fontSize: '15px', fontWeight: 700, lineHeight: 1.25, color: '#0B1530', marginTop: '12px', marginBottom: 0, textWrap: 'balance' }}>
                     {tile.title}
                   </h3>
-                  <p style={{ fontSize: '13px', lineHeight: 1.35, color: '#5B6785', marginTop: '6px', marginBottom: 0, textWrap: 'balance' }}>
+                  <p style={{ width: '100%', minWidth: 0, textAlign: 'center', fontSize: '13px', lineHeight: 1.35, color: '#5B6785', marginTop: '6px', marginBottom: 0, textWrap: 'balance' }}>
                     {tile.text}
                   </p>
                 </Link>
