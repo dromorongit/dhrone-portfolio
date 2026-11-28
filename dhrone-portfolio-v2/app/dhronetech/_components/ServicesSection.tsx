@@ -13,22 +13,34 @@ const serviceIcons = {
   'graduation-cap': FaGraduationCap,
 }
 
-const iconColorClasses = {
-  blue: 'dt-icon-circle-blue',
-  purple: 'dt-icon-circle-purple',
-  green: 'dt-icon-circle-green',
-  pink: 'dt-icon-circle-pink',
-  orange: 'dt-icon-circle-orange',
+const iconColorBackgrounds: Record<string, string> = {
+  blue: 'rgba(31, 91, 255, 0.12)',
+  purple: 'rgba(168, 85, 247, 0.12)',
+  green: 'rgba(34, 197, 94, 0.12)',
+  pink: 'rgba(236, 72, 153, 0.12)',
+  orange: 'rgba(249, 115, 22, 0.12)',
+}
+
+const iconColorForegrounds: Record<string, string> = {
+  blue: '#1F5BFF',
+  purple: '#A855F7',
+  green: '#22C55E',
+  pink: '#EC4899',
+  orange: '#F97316',
 }
 
 export default function ServicesSection() {
   const { services } = dhronetechContent
+  const h2Lines: string[] = Array.isArray(services.h2) ? services.h2 : [services.h2]
 
   return (
     <section
       id="services"
       className="dt-section relative overflow-hidden"
-      style={{ background: 'linear-gradient(180deg, var(--dt-surface-light) 0%, white 50%, white 100%)' }}
+      style={{
+        background: 'linear-gradient(180deg, var(--dt-surface-light) 0%, white 50%, white 100%)',
+        padding: 'clamp(40px, 4vw, 56px) 0',
+      }}
       aria-labelledby="services-title"
     >
       <div
@@ -36,80 +48,147 @@ export default function ServicesSection() {
         style={{ background: 'rgba(31, 91, 255, 0.08)' }}
         aria-hidden="true"
       />
-      <div className="dt-container-lg relative">
-        <div className="grid lg:grid-cols-[minmax(260px,320px)_minmax(0,1fr)] gap-10 xl:gap-14 items-start">
+      <div className="relative" style={{ maxWidth: 1600, margin: '0 auto', padding: '0 clamp(20px, 4.5vw, 62px)' }}>
+        <div
+          className="grid lg:grid-cols-[minmax(300px,340px)_minmax(0,1fr)] gap-8 items-start min-w-0 w-full"
+          style={{ columnGap: 'clamp(20px, 2vw, 28px)' }}
+        >
           <div className="w-full max-w-lg min-w-0">
-            <p className="dt-eyebrow" style={{ color: 'var(--dt-gold-500)' }}>
-              <span style={{ display: 'inline-block', width: '3rem', height: '2px', background: 'var(--dt-gold-500)', marginRight: '0.5rem' }} />
+            <p className="dt-eyebrow dt-services-eyebrow" style={{ color: '#0B1530', fontSize: '13px', fontWeight: 700, letterSpacing: '0.22em', gap: '14px' }}>
+              <span style={{ display: 'inline-block', width: '40px', height: '2px', background: '#F5B921', flexShrink: 0 }} />
               {services.eyebrow}
             </p>
             <h2
               id="services-title"
               className="dt-h2 mb-6"
-              style={{ fontSize: 'clamp(2rem, 3.2vw, 2.75rem)' }}
+              style={{
+                fontSize: 'clamp(1.7rem, 2.56vw, 2.3rem)',
+                color: '#0B1530',
+              }}
             >
-              {services.h2}
+              {h2Lines.map((line, index) => (
+                <span
+                  key={index}
+                  style={{
+                    display: 'block',
+                    width: 'fit-content',
+                    whiteSpace: 'nowrap',
+                    fontWeight: 800,
+                    lineHeight: 1.2,
+                    letterSpacing: '-0.01em',
+                    color: '#0B1530',
+                  }}
+                >
+                  {line}
+                </span>
+              ))}
             </h2>
-            <p className="dt-p mb-8">{services.paragraph}</p>
-            <Link href={services.cta.href} className="dt-btn dt-btn-navy">
+            <p
+              className="dt-p"
+              style={{
+                fontSize: 'clamp(0.95rem, 1.2vw, 1.05rem)',
+                lineHeight: 1.5,
+                color: '#5B6785',
+                maxWidth: '21rem',
+                marginTop: '16px',
+                marginBottom: '24px',
+              }}
+            >
+              {services.paragraph}
+            </p>
+            <Link
+              href={services.cta.href}
+              className="dt-btn-navy"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '10px',
+                height: 'clamp(42px, 3.3vw, 48px)',
+                paddingInline: '26px',
+                fontSize: '15px',
+                fontWeight: 600,
+                color: '#fff',
+                background: '#0B1530',
+                border: '2px solid #0B1530',
+                borderRadius: '9999px',
+                textDecoration: 'none',
+              }}
+            >
               {services.cta.label}
-              <FiArrowRight size={18} />
+              <FiArrowRight size={16} />
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 min-w-0 w-full">
-            {services.tiles.map((tile, index) => {
+          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-[13px] min-w-0 w-full">
+            {services.tiles.map((tile) => {
               const Icon = serviceIcons[tile.icon as keyof typeof serviceIcons]
-              const isLast = index === services.tiles.length - 1
-              const href = tile.href || '#services'
-
-              if (isLast) {
-                return (
-                  <div
-                    key={tile.title}
-                    className="col-span-2 md:col-span-2 xl:col-span-1 flex items-center justify-center min-w-0"
-                  >
-                    <div
-                      className="dt-tagline"
-                      style={{ fontSize: 'clamp(1.5rem, 2.2vw, 2.1rem)' }}
-                    >
-                      <span style={{ display: 'inline-block', transform: 'rotate(-6deg)' }}>
-                        Innovate.
-                        <br />
-                        Build.
-                        <br />
-                        Transform.
-                      </span>
-                    </div>
-                  </div>
-                )
-              }
-
+              const bg = iconColorBackgrounds[tile.iconColor as keyof typeof iconColorBackgrounds]
+              const fg = iconColorForegrounds[tile.iconColor as keyof typeof iconColorForegrounds]
               return (
                 <Link
                   key={tile.title}
-                  href={href}
-                  className="dt-card group flex flex-col items-center text-center p-5 min-w-0 h-full"
+                  href={tile.href || '#services'}
+                  aria-label={tile.title}
+                  className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5B921] focus-visible:ring-offset-2 focus-visible:ring-offset-white hover:-translate-y-[3px] transition-transform duration-200"
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    minWidth: 0,
+                    background: '#fff',
+                    border: '1px solid rgba(31, 91, 255, 0.10)',
+                    borderRadius: '20px',
+                    boxShadow: '0 6px 20px rgba(11, 31, 75, 0.06)',
+                    padding: '16px 14px',
+                  }}
                 >
                   <div
-                    className={`${iconColorClasses[tile.iconColor as keyof typeof iconColorClasses]} w-12 h-12 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}
+                    className="flex items-center justify-center min-w-0"
+                    style={{ width: '44px', height: '44px', borderRadius: '50%', background: bg, marginBottom: '0px' }}
                   >
-                    <Icon size={24} />
+                    <Icon size={22} style={{ color: fg }} />
                   </div>
-                  <h3 className="text-[15px] font-semibold leading-snug text-balance text-[var(--dt-text-dark)]">
+                  <h3 style={{ fontSize: '15px', fontWeight: 700, lineHeight: 1.25, color: '#0B1530', marginTop: '12px', marginBottom: 0, textWrap: 'balance' }}>
                     {tile.title}
                   </h3>
-                  <p className="text-[13px] leading-snug text-[var(--dt-text-muted)] mt-2">
+                  <p style={{ fontSize: '13px', lineHeight: 1.35, color: '#5B6785', marginTop: '6px', marginBottom: 0, textWrap: 'balance' }}>
                     {tile.text}
                   </p>
                 </Link>
               )
             })}
+            <div className="col-span-full xl:col-span-1 self-center justify-center xl:justify-end min-w-0">
+              <div
+                className="dt-tagline-inner text-center xl:text-right"
+                style={{
+                  transform: 'rotate(-6deg)',
+                  display: 'inline-block',
+                  fontFamily: 'var(--font-caveat), Caveat, cursive',
+                  color: '#0B1530',
+                  fontSize: 'clamp(1.4rem, 2.1vw, 1.9rem)',
+                  lineHeight: 1.15,
+                }}
+              >
+                <div>Innovate.</div>
+                <div>Build.</div>
+                <div>Transform.</div>
+                <svg
+                  width="110"
+                  height="12"
+                  fill="none"
+                  stroke="#F5B921"
+                  strokeWidth="6"
+                  strokeLinecap="round"
+                  className="mt-2 mx-auto xl:ml-auto xl:mr-0"
+                >
+                  <path d="M 6 6 Q 55 1 104 6" />
+                </svg>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
   )
 }
-
-

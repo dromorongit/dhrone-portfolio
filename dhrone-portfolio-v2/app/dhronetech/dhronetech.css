@@ -81,6 +81,10 @@
   background: var(--dt-gold-500);
 }
 
+.dt-services-eyebrow::before {
+  content: none;
+}
+
 .dt-h1 {
   font-size: clamp(2.5rem, 6vw, 4.5rem);
   font-weight: 800;

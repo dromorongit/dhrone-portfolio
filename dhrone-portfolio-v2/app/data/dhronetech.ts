@@ -9,7 +9,7 @@ export interface DhronetechContent {
   }
   services: {
     eyebrow: string
-    h2: string
+    h2: string | string[]
     paragraph: string
     cta: { label: string; href: string }
     tiles: Array<{
@@ -82,7 +82,7 @@ export const dhronetechContent: DhronetechContent = {
   },
   services: {
     eyebrow: 'OUR SERVICES',
-    h2: 'Comprehensive Digital Solutions',
+    h2: ['Comprehensive', 'Digital Solutions'],
     paragraph: 'From ideation to execution, we deliver cutting-edge technology solutions tailored to your needs.',
     cta: { label: 'Discover All Services', href: '/services' },
     tiles: [
