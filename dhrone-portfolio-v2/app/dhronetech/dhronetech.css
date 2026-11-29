@@ -652,6 +652,10 @@
   scroll-margin-top: calc(var(--dt-header-h) + 16px);
 }
 
+.dt #about {
+  padding-top: clamp(16px, 1.8vw, 28px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dt *,
   .dt *::before,
@@ -717,10 +721,12 @@
     align-self: center;
     width: 100%;
     min-width: 0;
-    background: linear-gradient(160deg, #F3F7FF 0%, #E3ECFF 100%);
-    border: 1px solid rgba(31, 91, 255, 0.12);
+    background:
+      linear-gradient(145deg, #FFFFFF 0%, #EAF1FF 42%, #CBDBFF 100%),
+      radial-gradient(circle at 88% 92%, rgba(31, 91, 255, 0.22) 0%, rgba(31, 91, 255, 0) 55%);
+    border: 1px solid rgba(31, 91, 255, 0.16);
     border-radius: 24px;
-    box-shadow: 0 12px 32px rgba(11, 31, 75, 0.08);
+    box-shadow: 0 16px 36px rgba(11, 31, 75, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     padding: 24px 26px;
     position: relative;
     overflow: hidden;
@@ -826,6 +832,25 @@
 @media (max-width: 639px) {
   .dt-about-h2 > span {
     white-space: normal;
+  }
+}
+
+.dt-about-learn-more {
+  color: #0B2A82;
+}
+
+.dt-about-learn-more:hover {
+  color: #1747D6;
+}
+
+.dt-about-learn-more:hover svg {
+  transform: translateX(3px);
+  transition: transform 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dt-about-learn-more:hover svg {
+    transform: none;
   }
 }
 

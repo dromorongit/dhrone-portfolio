@@ -44,20 +44,19 @@ export default function AboutSection() {
           </p>
           <Link
             href={about.link.href}
-            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F5BFF] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+            className="dt-about-learn-more focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F5BFF] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: '8px',
               marginTop: '14px',
-              color: '#1F5BFF',
               fontSize: '14px',
               fontWeight: 600,
               textDecoration: 'none',
             }}
           >
             {about.link.label}
-            <FiArrowRight size={16} />
+            <FiArrowRight size={16} style={{ color: '#0B2A82' }} />
           </Link>
         </div>
 
@@ -75,18 +74,6 @@ export default function AboutSection() {
               </div>
             ))}
           </div>
-          <svg
-            className="dt-about-decoration"
-            aria-hidden="true"
-            width="44"
-            height="44"
-            viewBox="0 0 100 100"
-            style={{ position: 'absolute', right: '18px', bottom: '16px', pointerEvents: 'none' }}
-          >
-            <rect x="7" y="84" width="9" height="9" rx="2" fill="#1F5BFF" opacity="0.3" />
-            <rect x="45" y="48" width="9" height="9" rx="2" fill="#1F5BFF" opacity="0.6" />
-            <rect x="84" y="7" width="9" height="9" rx="2" fill="#1F5BFF" opacity="1" />
-          </svg>
         </div>
       </div>
     </section>

@@ -32,14 +32,18 @@ export default function ServicesSection() {
       className="dt-section relative overflow-hidden"
       style={{
         background: 'linear-gradient(180deg, var(--dt-surface-light) 0%, white 100%)',
-        padding: 'clamp(40px, 4vw, 56px) 0',
+        padding: 'clamp(40px, 4vw, 56px) 0 clamp(24px, 2.4vw, 36px)',
       }}
       aria-labelledby="services-title"
     >
       <svg
         aria-hidden="true"
         className="pointer-events-none absolute bottom-0 right-0 z-0 w-[300px] h-[260px] md:w-[520px] md:h-[360px] xl:w-[760px] xl:h-[440px]"
-        style={{ transform: 'translate(10%, 14%)' }}
+        style={{
+          transform: 'translate(10%, 14%)',
+          maskImage: 'linear-gradient(to bottom, #000 0%, #000 50%, transparent 100%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, #000 0%, #000 50%, transparent 100%)',
+        }}
         viewBox="0 0 760 440"
         preserveAspectRatio="none"
       >
