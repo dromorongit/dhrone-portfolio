@@ -1,15 +1,8 @@
 import type { Metadata } from 'next'
-import { Caveat } from 'next/font/google'
+import { kaushanScript } from '@/app/data/dhronetech'
 import '@/app/dhronetech/dhronetech.css'
 import DhronetechHeader from '@/app/dhronetech/_components/DhronetechHeader'
 import DhronetechFooter from '@/app/dhronetech/_components/DhronetechFooter'
-
-const caveat = Caveat({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-  variable: '--font-caveat',
-})
 
 export const metadata: Metadata = {
   title: 'DhroneTech Solutions | Your Vision. Our Technology.',
@@ -44,7 +37,7 @@ export default function DhronetechLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${caveat.variable} dt`}>
+    <html lang="en" className={`${kaushanScript.variable} dt`}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

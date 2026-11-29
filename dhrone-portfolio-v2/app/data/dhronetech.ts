@@ -1,3 +1,12 @@
+import { Kaushan_Script } from 'next/font/google'
+
+export const kaushanScript = Kaushan_Script({
+  weight: '400',
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-dt-script',
+})
+
 export interface DhronetechContent {
   hero: {
     eyebrow: string
@@ -17,6 +26,8 @@ export interface DhronetechContent {
       text: string
       iconColor: 'blue' | 'purple' | 'green' | 'pink' | 'orange'
       icon: string
+      tint: string
+      accent: string
       href?: string
     }>
   }
@@ -86,13 +97,13 @@ export const dhronetechContent: DhronetechContent = {
     paragraph: 'From ideation to execution, we deliver cutting-edge technology solutions tailored to your needs.',
     cta: { label: 'Discover All Services', href: '/services' },
     tiles: [
-      { title: 'Web Development', text: 'Build powerful web experiences.', iconColor: 'blue', icon: 'code' },
-      { title: 'Mobile App Development', text: 'Create engaging mobile applications.', iconColor: 'purple', icon: 'smartphone' },
-      { title: 'Desktop Software Development', text: 'Enhance productivity with custom software.', iconColor: 'blue', icon: 'laptop' },
-      { title: 'Backend & Business Systems', text: 'Build scalable business systems.', iconColor: 'green', icon: 'bar-chart' },
-      { title: 'Social Media Management', text: 'Grow your brand online.', iconColor: 'pink', icon: 'megaphone' },
-      { title: 'Creative & Visual Production', text: 'Bring your ideas to life.', iconColor: 'orange', icon: 'video' },
-      { title: 'The School of DhroneTech', text: 'Learn. Build. Innovate.', iconColor: 'green', icon: 'graduation-cap', href: '/academy' },
+      { title: 'Web Development', text: 'Build powerful web experiences.', iconColor: 'blue', icon: 'code', tint: '#E3EDFF', accent: '#2F6BFF' },
+      { title: 'Mobile App Development', text: 'Create engaging mobile applications.', iconColor: 'purple', icon: 'smartphone', tint: '#F0E7FF', accent: '#8B5CF6' },
+      { title: 'Desktop Software Development', text: 'Enhance productivity with custom software.', iconColor: 'blue', icon: 'laptop', tint: '#E1ECFF', accent: '#1F6BFF' },
+      { title: 'Backend & Business Systems', text: 'Build scalable business systems.', iconColor: 'green', icon: 'bar-chart', tint: '#DDF6E8', accent: '#22B573' },
+      { title: 'Social Media Management', text: 'Grow your brand online.', iconColor: 'pink', icon: 'megaphone', tint: '#FFE3EE', accent: '#EC4899' },
+      { title: 'Creative & Visual Production', text: 'Bring your ideas to life.', iconColor: 'orange', icon: 'video', tint: '#FFEBD9', accent: '#F97316' },
+      { title: 'The School of DhroneTech', text: 'Learn. Build. Innovate.', iconColor: 'green', icon: 'graduation-cap', tint: '#DBF5E6', accent: '#16A34A', href: '/academy' },
     ],
   },
   about: {

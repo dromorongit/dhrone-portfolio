@@ -441,28 +441,6 @@
   color: var(--dt-blue-500);
 }
 
-.dt-tagline {
-  font-family: 'Caveat', cursive;
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 700;
-  color: var(--dt-navy-900);
-  position: relative;
-  display: inline-block;
-}
-
-.dt-tagline::after {
-  content: '';
-  position: absolute;
-  bottom: 0.25rem;
-  left: 0;
-  right: 0;
-  height: 0.5rem;
-  background: linear-gradient(90deg, var(--dt-gold-500), transparent);
-  opacity: 0.6;
-  border-radius: 0.25rem;
-  z-index: -1;
-}
-
 .dt-gradient-text {
   background: linear-gradient(135deg, var(--dt-blue-500), var(--dt-gold-500));
   -webkit-background-clip: text;
