@@ -14,58 +14,69 @@ interface ProjectCard {
   image: string
 }
 
+function cardsPerViewFor(width: number): number {
+  if (width >= 1360) return 4
+  if (width >= 1100) return 3
+  if (width >= 768) return 2
+  return 1
+}
+
 export default function ProjectsCarousel() {
   const { projects: projectsSection } = dhronetechContent
   const [currentIndex, setCurrentIndex] = useState(0)
-  const [cardsPerView, setCardsPerView] = useState(4)
+  const [cardsPerView, setCardsPerView] = useState(() =>
+    cardsPerViewFor(typeof window !== 'undefined' ? window.innerWidth : 1360),
+  )
   const carouselRef = useRef<HTMLDivElement>(null)
 
   const projectData: ProjectCard[] = projectsSection.cards.map((config) => {
     const project = projects.find((p) => p.slug === config.slug)
-    return {
-      ...config,
-      image: project?.image || '',
-    }
+    return { ...config, image: project?.image || '' }
   })
+
+  const maxIndex = Math.max(0, projectData.length - cardsPerView)
 
   useEffect(() => {
     const updateCardsPerView = () => {
-      if (window.innerWidth >= 1280) setCardsPerView(4)
-      else if (window.innerWidth >= 768) setCardsPerView(2)
-      else setCardsPerView(1)
+      const next = cardsPerViewFor(window.innerWidth)
+      setCardsPerView(next)
+      setCurrentIndex((prev) => Math.min(prev, Math.max(0, projectData.length - next)))
     }
     updateCardsPerView()
     window.addEventListener('resize', updateCardsPerView)
     return () => window.removeEventListener('resize', updateCardsPerView)
+  }, [projectData.length])
+
+  const trackPitch = useCallback((): number => {
+    const card = carouselRef.current?.querySelector<HTMLElement>('.dt-projects-card')
+    return (card?.offsetWidth || 0) + 24
   }, [])
 
-  const maxIndex = Math.max(0, projectData.length - cardsPerView)
-
-  const scrollToIndex = useCallback((index: number) => {
-    const clampedIndex = Math.max(0, Math.min(index, maxIndex))
-    setCurrentIndex(clampedIndex)
-    if (carouselRef.current) {
-      const cardWidth = carouselRef.current.scrollWidth / projectData.length
-      carouselRef.current.scrollTo({
-        left: clampedIndex * cardWidth,
-        behavior: 'smooth',
-      })
-    }
-  }, [maxIndex, projectData.length])
+  const scrollToIndex = useCallback(
+    (index: number) => {
+      const clamped = Math.max(0, Math.min(index, maxIndex))
+      setCurrentIndex(clamped)
+      const el = carouselRef.current
+      if (!el) return
+      const pitch = trackPitch()
+      if (pitch <= 0) return
+      el.scrollTo({ left: clamped * pitch, behavior: 'smooth' })
+    },
+    [maxIndex, trackPitch],
+  )
 
   useEffect(() => {
     const el = carouselRef.current
     if (!el) return
     const handleScroll = () => {
-      const cardWidth = el.scrollWidth / projectData.length
-      if (cardWidth <= 0) return
-      const idx = Math.round(el.scrollLeft / cardWidth)
-      const clamped = Math.max(0, Math.min(idx, maxIndex))
-      setCurrentIndex(clamped)
+      const pitch = trackPitch()
+      if (pitch <= 0) return
+      const idx = Math.round(el.scrollLeft / pitch)
+      setCurrentIndex(Math.max(0, Math.min(idx, maxIndex)))
     }
     el.addEventListener('scroll', handleScroll, { passive: true })
     return () => el.removeEventListener('scroll', handleScroll)
-  }, [projectData.length, maxIndex])
+  }, [maxIndex, trackPitch])
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowLeft') {
@@ -77,6 +88,12 @@ export default function ProjectsCarousel() {
     }
   }
 
+  const canPrev = currentIndex > 0
+  const canNext = currentIndex < maxIndex
+
+  const [h2First, h2Rest] = projectsSection.h2
+  const [h2RestFirst, h2RestSecond] = h2Rest.split(' ')
+
   return (
     <section
       id="projects"
@@ -86,104 +103,95 @@ export default function ProjectsCarousel() {
       onKeyDown={handleKeyDown}
     >
       <div className="dt-container-lg">
-        <div className="grid lg:grid-cols-[1fr_2fr] gap-12 lg:gap-16 items-start">
-          <div className="w-full max-w-lg min-w-0">
-            <p className="dt-eyebrow">{projectsSection.eyebrow}</p>
-            <h2 id="projects-title" className="dt-h1 mb-6">
-              {projectsSection.h2[0]} <br />
-              <span className="dt-h1-gold">{projectsSection.h2[1]}</span>
+        <div className="dt-projects-grid">
+          <div className="dt-projects-body" style={{ minWidth: 0 }}>
+            <p className="dt-projects-eyebrow">{projectsSection.eyebrow}</p>
+            <h2 id="projects-title" className="dt-projects-h2">
+              <span className="dt-projects-h2-line">{h2First}</span>
+              <span className="dt-projects-h2-line">
+                {h2RestFirst} <span className="dt-projects-h2-gold">{h2RestSecond}</span>
+              </span>
             </h2>
-            <p className="dt-p-light mb-8">{projectsSection.paragraph}</p>
-            <Link
-              href={projectsSection.cta.href}
-              className="dt-btn dt-btn-gold-outline"
-            >
+            <p className="dt-projects-p">{projectsSection.paragraph}</p>
+            <Link href={projectsSection.cta.href} className="dt-projects-btn">
               {projectsSection.cta.label}
-              <FiArrowRight size={18} />
+              <FiArrowRight size={14} />
             </Link>
           </div>
-
-          <div className="relative">
+          <div className="dt-projects-carousel" style={{ minWidth: 0 }}>
             <div
               ref={carouselRef}
-              className="flex gap-4 overflow-x-auto scroll-snap-x mandatory pb-4 -mx-4 px-4 lg:mx-0 lg:px-0"
+              className="dt-projects-track"
+              role="region"
+              aria-label="Projects carousel"
+              aria-roledescription="carousel"
               style={{
                 scrollbarWidth: 'none',
                 msOverflowStyle: 'none',
               }}
-              role="region"
-              aria-label="Projects carousel"
-              aria-roledescription="carousel"
             >
               {projectData.map((project) => (
                 <Link
                   key={project.slug}
                   href={`/projects/${project.slug}`}
-                  className="dt-card-glass flex-shrink-0 scroll-snap-start flex flex-col rounded-3xl overflow-hidden transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dt-gold-500)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--dt-navy-900)]"
-                  style={{
-                    width: `calc(100% / ${cardsPerView} - ${cardsPerView > 1 ? '1rem' : '0'})`,
-                    minWidth: '280px',
-                  }}
+                  className="dt-projects-card"
                   aria-label={`View ${project.title} project`}
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden">
+                  <div className="dt-projects-image">
                     <Image
                       src={project.image}
                       alt={`${project.title} preview`}
                       fill
-                      sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
-                      className="object-cover"
+                      sizes="(max-width: 768px) 86vw, (max-width: 1099px) 48vw, (max-width: 1359px) 30vw, 204px"
+                      className="object-cover object-top"
                       loading="lazy"
                     />
                   </div>
-                  <div className="flex items-center justify-between gap-4 p-4 bg-[rgba(6,18,46,0.7)] backdrop-blur-md border-t border-white/10">
-                    <div className="min-w-0">
-                      <h3 className="text-white text-[17px] font-semibold truncate">
+                  <div className="dt-projects-bar">
+                    <div className="dt-projects-info">
+                      <h3 className="dt-projects-title" title={project.title}>
                         {project.title}
                       </h3>
-                      <p className="text-[#9BB5FF] text-[13px] truncate">
-                        {project.label}
-                      </p>
+                      <p className="dt-projects-label">{project.label}</p>
                     </div>
-                    <span className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors flex-shrink-0">
-                      <FiArrowRight size={18} />
-                    </span>
+                    <div className="dt-projects-arrow-circle">
+                      <FiArrowRight size={14} />
+                    </div>
                   </div>
                 </Link>
               ))}
             </div>
-
-            <div className="flex items-center justify-between gap-4 mt-4">
-              <div className="flex gap-1.5" role="tablist" aria-label="Project pagination">
-                {projectData.slice(0, maxIndex + 1).map((__, index) => (
+            <div className="dt-projects-controls">
+              <div className="dt-projects-dots" role="tablist" aria-label="Project pagination">
+                {projectData.map((__, index) => (
                   <button
                     key={index}
                     role="tab"
-                    aria-selected={index === currentIndex}
-                    aria-label={`Go to slide ${index + 1}`}
+                    aria-label={`Go to project ${index + 1}`}
+                    aria-current={index === currentIndex ? 'true' : undefined}
                     onClick={() => scrollToIndex(index)}
-                    className={`dt-dot ${index === currentIndex ? 'dt-dot-active' : ''}`}
+                    className={`dt-projects-dot ${index === currentIndex ? 'dt-projects-dot-active' : ''}`}
                   />
                 ))}
               </div>
-              <div className="flex items-center gap-3">
+              <div className="dt-projects-arrows">
                 <button
-                  onClick={() => scrollToIndex(currentIndex - 1)}
-                  disabled={currentIndex === 0}
-                  className="dt-carousel-arrow"
+                  onClick={() => canPrev && scrollToIndex(currentIndex - 1)}
+                  disabled={!canPrev}
+                  aria-disabled={!canPrev}
                   aria-label="Previous project"
-                  aria-disabled={currentIndex === 0}
+                  className={`dt-projects-arrow ${!canPrev ? 'dt-projects-arrow-disabled' : ''}`}
                 >
-                  <FiChevronLeft size={18} />
+                  <FiChevronLeft size={16} />
                 </button>
                 <button
-                  onClick={() => scrollToIndex(currentIndex + 1)}
-                  disabled={currentIndex >= maxIndex}
-                  className="dt-carousel-arrow"
+                  onClick={() => canNext && scrollToIndex(currentIndex + 1)}
+                  disabled={!canNext}
+                  aria-disabled={!canNext}
                   aria-label="Next project"
-                  aria-disabled={currentIndex >= maxIndex}
+                  className={`dt-projects-arrow ${!canNext ? 'dt-projects-arrow-disabled' : ''}`}
                 >
-                  <FiChevronRight size={18} />
+                  <FiChevronRight size={16} />
                 </button>
               </div>
             </div>
@@ -193,5 +201,3 @@ export default function ProjectsCarousel() {
     </section>
   )
 }
-
-
