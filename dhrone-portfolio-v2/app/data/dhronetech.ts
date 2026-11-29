@@ -33,7 +33,7 @@ export interface DhronetechContent {
   }
   about: {
     eyebrow: string
-    h2: string
+    h2: string | string[]
     paragraph: string
     link: { label: string; href: string }
     whyChoose: {
@@ -108,7 +108,7 @@ export const dhronetechContent: DhronetechContent = {
   },
   about: {
     eyebrow: 'ABOUT DHRONETECH SOLUTIONS',
-    h2: 'A Technology Partner for a Digital Future',
+    h2: ['A Technology', 'Partner for a', 'Digital Future'],
     paragraph: 'DhroneTech Solutions is a forward-thinking technology company committed to delivering innovative and reliable digital solutions. We help individuals, startups and organisations harness the power of technology.',
     link: { label: 'Learn More', href: '#contact' },
     whyChoose: {

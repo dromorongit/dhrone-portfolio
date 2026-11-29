@@ -663,3 +663,169 @@
   }
 }
 
+/* About section (dhronetech landing) */
+.dt-about-row {
+  display: grid;
+  width: 100%;
+}
+
+.dt-about-photo {
+  grid-area: photo;
+  position: relative;
+}
+
+.dt-about-text {
+  grid-area: text;
+}
+
+.dt-about-card {
+  grid-area: card;
+}
+
+@media (min-width: 1280px) {
+  .dt-about-row {
+    grid-template-areas: "photo text card";
+    grid-template-columns: 37.6% minmax(0, 1fr) clamp(300px, 25vw, 360px);
+    column-gap: clamp(32px, 3.4vw, 56px);
+    align-items: stretch;
+    padding-right: clamp(16px, 2.4vw, 40px);
+    min-height: clamp(300px, 24vw, 360px);
+  }
+
+  .dt-about-photo {
+    overflow: hidden;
+    border-radius: 0 clamp(28px, 3.5vw, 48px) clamp(28px, 3.5vw, 48px) 0;
+  }
+
+  .dt-about-photo img {
+    border-radius: 0 clamp(28px, 3.5vw, 48px) clamp(28px, 3.5vw, 48px) 0;
+  }
+
+  .dt-about-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: clamp(24px, 2.2vw, 32px);
+    min-width: 0;
+  }
+
+  .dt-about-h2 > span {
+    white-space: nowrap;
+  }
+
+  .dt-about-card {
+    align-self: center;
+    width: 100%;
+    min-width: 0;
+    background: linear-gradient(160deg, #F3F7FF 0%, #E3ECFF 100%);
+    border: 1px solid rgba(31, 91, 255, 0.12);
+    border-radius: 24px;
+    box-shadow: 0 12px 32px rgba(11, 31, 75, 0.08);
+    padding: 24px 26px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .dt-why-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .dt-why-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-block: 4px;
+    min-width: 0;
+  }
+
+  .dt-why-item span {
+    min-width: 0;
+    overflow: hidden;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .dt-about-row {
+    grid-template-areas: "photo text" "card card";
+    grid-template-columns: 40% minmax(0, 1fr);
+    column-gap: clamp(24px, 3vw, 40px);
+    align-items: start;
+  }
+
+  .dt-about-photo {
+    overflow: hidden;
+    border-radius: 0 clamp(28px, 3.5vw, 48px) clamp(28px, 3.5vw, 48px) 0;
+  }
+
+  .dt-about-card {
+    width: calc(100% - 2 * var(--dt-gutter));
+    margin-inline: var(--dt-gutter);
+    background: linear-gradient(160deg, #F3F7FF 0%, #E3ECFF 100%);
+    border: 1px solid rgba(31, 91, 255, 0.12);
+    border-radius: 24px;
+    box-shadow: 0 12px 32px rgba(11, 31, 75, 0.08);
+    padding: 24px 26px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .dt-why-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 24px;
+    row-gap: 12px;
+  }
+
+  .dt-why-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-block: 4px;
+    min-width: 0;
+  }
+
+  .dt-why-item span {
+    min-width: 0;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 1023px) {
+  .dt-about-row {
+    display: block;
+    width: 100%;
+  }
+
+  .dt-about-photo {
+    width: 100%;
+    height: clamp(220px, 40vw, 300px);
+    overflow: hidden;
+    border-radius: 0 0 32px 32px;
+    position: relative;
+  }
+
+  .dt-about-text {
+    padding-inline: var(--dt-gutter);
+  }
+
+  .dt-about-card {
+    width: calc(100% - 2 * var(--dt-gutter));
+    margin-inline: var(--dt-gutter);
+    background: linear-gradient(160deg, #F3F7FF 0%, #E3ECFF 100%);
+    border: 1px solid rgba(31, 91, 255, 0.12);
+    border-radius: 24px;
+    box-shadow: 0 12px 32px rgba(11, 31, 75, 0.08);
+    padding: 24px 26px;
+    position: relative;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 639px) {
+  .dt-about-h2 > span {
+    white-space: normal;
+  }
+}
+
