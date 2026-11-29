@@ -654,6 +654,21 @@
 
 .dt #about {
   padding-top: clamp(16px, 1.8vw, 28px);
+  padding-bottom: clamp(8px, 1.2vw, 20px);
+}
+
+.dt #projects {
+  padding-block: clamp(28px, 2.8vw, 44px);
+}
+
+.dt #contact {
+  padding-top: clamp(24px, 2.4vw, 36px);
+  padding-bottom: clamp(24px, 2.4vw, 36px);
+}
+
+.dt footer {
+  padding-top: clamp(24px, 2.4vw, 36px);
+  padding-bottom: clamp(16px, 1.6vw, 24px);
 }
 
 @media (prefers-reduced-motion: reduce) {
