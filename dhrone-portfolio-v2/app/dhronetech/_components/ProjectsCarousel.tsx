@@ -14,19 +14,9 @@ interface ProjectCard {
   image: string
 }
 
-function cardsPerViewFor(width: number): number {
-  if (width >= 1360) return 4
-  if (width >= 1100) return 3
-  if (width >= 768) return 2
-  return 1
-}
-
 export default function ProjectsCarousel() {
   const { projects: projectsSection } = dhronetechContent
   const [currentIndex, setCurrentIndex] = useState(0)
-  const [cardsPerView, setCardsPerView] = useState(() =>
-    cardsPerViewFor(typeof window !== 'undefined' ? window.innerWidth : 1360),
-  )
   const carouselRef = useRef<HTMLDivElement>(null)
 
   const projectData: ProjectCard[] = projectsSection.cards.map((config) => {
@@ -34,23 +24,21 @@ export default function ProjectsCarousel() {
     return { ...config, image: project?.image || '' }
   })
 
-  const maxIndex = Math.max(0, projectData.length - cardsPerView)
-
-  useEffect(() => {
-    const updateCardsPerView = () => {
-      const next = cardsPerViewFor(window.innerWidth)
-      setCardsPerView(next)
-      setCurrentIndex((prev) => Math.min(prev, Math.max(0, projectData.length - next)))
-    }
-    updateCardsPerView()
-    window.addEventListener('resize', updateCardsPerView)
-    return () => window.removeEventListener('resize', updateCardsPerView)
-  }, [projectData.length])
+  const maxIndex = projectData.length - 1
 
   const trackPitch = useCallback((): number => {
     const card = carouselRef.current?.querySelector<HTMLElement>('.dt-projects-card')
     return (card?.offsetWidth || 0) + 24
   }, [])
+
+  const syncIndex = useCallback(() => {
+    const el = carouselRef.current
+    if (!el) return
+    const pitch = trackPitch()
+    if (pitch <= 0) return
+    const idx = Math.round(el.scrollLeft / pitch)
+    setCurrentIndex(Math.max(0, Math.min(idx, maxIndex)))
+  }, [maxIndex, trackPitch])
 
   const scrollToIndex = useCallback(
     (index: number) => {
@@ -69,14 +57,23 @@ export default function ProjectsCarousel() {
     const el = carouselRef.current
     if (!el) return
     const handleScroll = () => {
-      const pitch = trackPitch()
-      if (pitch <= 0) return
-      const idx = Math.round(el.scrollLeft / pitch)
-      setCurrentIndex(Math.max(0, Math.min(idx, maxIndex)))
+      syncIndex()
     }
     el.addEventListener('scroll', handleScroll, { passive: true })
+    syncIndex()
     return () => el.removeEventListener('scroll', handleScroll)
-  }, [maxIndex, trackPitch])
+  }, [syncIndex])
+
+  useEffect(() => {
+    const el = carouselRef.current
+    if (!el) return
+    const ro = new ResizeObserver(() => {
+      el.scrollLeft = 0
+      syncIndex()
+    })
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [syncIndex])
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowLeft') {
@@ -142,7 +139,7 @@ export default function ProjectsCarousel() {
                       src={project.image}
                       alt={`${project.title} preview`}
                       fill
-                      sizes="(max-width: 768px) 86vw, (max-width: 1099px) 48vw, (max-width: 1359px) 30vw, 204px"
+                      sizes="(max-width: 768px) 86vw, (max-width: 1099px) 48vw, (max-width: 1279px) 30vw, 204px"
                       className="object-cover object-top"
                       loading="lazy"
                     />
