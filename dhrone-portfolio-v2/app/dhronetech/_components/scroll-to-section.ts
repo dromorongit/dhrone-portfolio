@@ -72,20 +72,102 @@ export function scrollToSection(hash: string): void {
   }
 }
 
+// Active direct-load correction routine (window.load + fonts.ready, then a
+// ResizeObserver-driven correction pump for up to 8 seconds). Cancellable on
+// user interaction (wheel, touchstart, keydown, pointerdown) or hash change.
+let directLoadRoutine: { cancel: () => void } | null = null
+
+function stopDirectLoadRoutine(): void {
+  if (directLoadRoutine) {
+    directLoadRoutine.cancel()
+    directLoadRoutine = null
+  }
+}
+
+function startDirectLoadRoutine(id: string): void {
+  stopDirectLoadRoutine()
+
+  let cancelled = false
+  const end = Date.now() + 8000
+
+  const pump = () => {
+    if (cancelled) return
+    if (window.location.hash !== `#${id}`) { cancelled = true; return }
+    if (!hashSectionInBand(id)) scrollToElementId(id, 'auto')
+    if (Date.now() < end) requestAnimationFrame(pump)
+  }
+  requestAnimationFrame(pump)
+
+  const ro = new ResizeObserver(() => {
+    if (cancelled) return
+    if (window.location.hash !== `#${id}`) { cancelled = true; return }
+    if (!hashSectionInBand(id)) scrollToElementId(id, 'auto')
+  })
+  ro.observe(document.body)
+
+  const listeners: Array<[string, EventListenerOrEventListenerObject, boolean | AddEventListenerOptions | undefined]> = []
+  const onInteraction = () => { cancelled = true }
+  const onHashChange = () => { cancelled = true }
+  const add = (type: string, listener: EventListenerOrEventListenerObject, opts?: boolean | AddEventListenerOptions) => {
+    window.addEventListener(type, listener, opts)
+    listeners.push([type, listener, opts])
+  }
+  add('wheel', onInteraction, { passive: true })
+  add('touchstart', onInteraction, { passive: true })
+  add('keydown', onInteraction)
+  add('pointerdown', onInteraction)
+  add('hashchange', onHashChange)
+
+  const cleanup = () => {
+    if (cancelled) return
+    cancelled = true
+    ro.disconnect()
+    for (const [type, listener, opts] of listeners) {
+      window.removeEventListener(type, listener, opts)
+    }
+    if (directLoadRoutine === routine) directLoadRoutine = null
+  }
+
+  const routine = { cancel: cleanup }
+  directLoadRoutine = routine
+
+  setTimeout(() => {
+    if (directLoadRoutine === routine) cleanup()
+  }, 8000)
+}
+
 // Corrects the scroll position on direct hash loads (e.g. /dhronetech#projects).
 // Next.js/hydration scrolls hash targets to the viewport top, hiding them behind
-// the fixed header. Corrects over a settling window and once more when web fonts
-// finish swapping.
+// the fixed header. Scrolls once after window 'load' and document.fonts.ready,
+// then keeps re-measuring with a ResizeObserver on document.body and runs a
+// correction scroll whenever the section's offset changes, for up to 8 seconds.
+// The whole routine cancels as soon as the user interacts or the hash changes.
 export function scrollToCurrentHash(): void {
   if (typeof window === 'undefined' || typeof document === 'undefined') return
   const id = window.location.hash.replace(/^#/, '')
   if (!window.location.hash || !SECTION_IDS.has(id)) return
 
-  correctHashPosition(id, 4000)
-
-  if (typeof document.fonts !== 'undefined' && 'ready' in document.fonts) {
-    document.fonts.ready.then(() => correctHashPosition(id, 4000))
+  const go = () => {
+    scrollToElementId(id, 'auto')
+    startDirectLoadRoutine(id)
   }
+
+  if (document.readyState !== 'loading') {
+    if (typeof document.fonts !== 'undefined' && 'ready' in document.fonts) {
+      document.fonts.ready.then(() => go())
+    } else {
+      go()
+    }
+    return
+  }
+
+  window.addEventListener('load', () => {
+    if (typeof document.fonts !== 'undefined' && 'ready' in document.fonts) {
+      document.fonts.ready.then(() => go())
+    } else {
+      go()
+    }
+  }, { once: true })
 }
 
 // Re-corrects the hash position on scroll while the page settles, so Next.js's
