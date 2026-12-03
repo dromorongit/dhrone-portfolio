@@ -994,6 +994,7 @@
   flex: none;
   min-width: 0;
   scroll-snap-align: start;
+  position: relative;
   border-radius: 18px;
   overflow: hidden;
   border: 1px solid rgba(147, 180, 255, 0.28);
@@ -1030,6 +1031,7 @@
 .dt-projects-image {
   width: 100%;
   aspect-ratio: 5 / 3;
+  position: relative;
   overflow: hidden;
 }
 .dt-projects-image img {

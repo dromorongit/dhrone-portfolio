@@ -139,7 +139,7 @@ export default function ProjectsCarousel() {
                       src={project.image}
                       alt={`${project.title} preview`}
                       fill
-                      sizes="(max-width: 768px) 86vw, (max-width: 1099px) 48vw, (max-width: 1279px) 30vw, 204px"
+                      sizes="(max-width: 767px) 80vw, (max-width: 1099px) 45vw, (max-width: 1279px) 24vw, 18vw"
                       className="object-cover object-top"
                       loading="lazy"
                     />
