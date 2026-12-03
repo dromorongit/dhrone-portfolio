@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
+import { scrollToSection } from './scroll-to-section'
 import { FaLinkedin, FaYoutube, FaFacebook, FaTwitter, FaInstagram } from 'react-icons/fa'
 import LogoMark from '@/app/dhronetech/_components/LogoMark'
 import { dhronetechContent } from '@/app/data/dhronetech'
@@ -52,15 +53,30 @@ export default function DhronetechFooter() {
             <nav aria-label="Footer navigation">
               <p className="text-[11px] font-bold text-[var(--dt-gold-500)] uppercase tracking-widest mb-6">Navigation</p>
               <div className="flex flex-wrap gap-x-8 gap-y-3">
-                {dhronetechContent.footer.centerLinks.map((link) => (
-                  <Link
-                    key={link.label}
-                    href={link.href}
-                    className="text-sm text-[var(--dt-text-muted)] hover:text-white transition-colors whitespace-nowrap"
-                  >
-                    {link.label}
-                  </Link>
-                ))}
+                {dhronetechContent.footer.centerLinks.map((link) => {
+                  const isHash = link.href.startsWith('#')
+                  return isHash ? (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      onClick={(e) => {
+                        e.preventDefault()
+                        scrollToSection(link.href)
+                      }}
+                      className="text-sm text-[var(--dt-text-muted)] hover:text-white transition-colors whitespace-nowrap"
+                    >
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link
+                      key={link.label}
+                      href={link.href}
+                      className="text-sm text-[var(--dt-text-muted)] hover:text-white transition-colors whitespace-nowrap"
+                    >
+                      {link.label}
+                    </Link>
+                  )
+                })}
               </div>
             </nav>
           </div>

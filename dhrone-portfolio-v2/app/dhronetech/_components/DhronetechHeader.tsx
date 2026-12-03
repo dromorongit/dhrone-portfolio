@@ -5,6 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { FiMenu, FiX, FiChevronDown, FiSend } from 'react-icons/fi'
 import LogoMark from '@/app/dhronetech/_components/LogoMark'
+import { scrollToCurrentHash, scrollToSection, watchHashPosition } from './scroll-to-section'
 import { dhronetechContent } from '@/app/data/dhronetech'
 
 const serviceItems = dhronetechContent.services.tiles.map((tile) => ({
@@ -87,10 +88,20 @@ export default function DhronetechHeader() {
     return () => observer.disconnect()
   }, [])
 
+  useEffect(() => {
+    scrollToCurrentHash()
+    return watchHashPosition()
+  }, [])
+
   const linkClass = (key: NavKey) =>
     `whitespace-nowrap font-medium no-underline transition-colors ${
       active === key ? 'text-[var(--dt-blue-500)] dt-nav-link-active' : 'text-[var(--dt-text-dark)] hover:text-[var(--dt-blue-500)]'
     }`
+
+  const scrollHashLink = (hash: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault()
+    scrollToSection(hash)
+  }
 
   return (
     <>
@@ -140,9 +151,9 @@ export default function DhronetechHeader() {
             <Link href="/dhronetech" className={linkClass('home')} aria-current={active === 'home' ? 'page' : undefined}>
               Home
             </Link>
-            <Link href="#about" className={linkClass('about')} aria-current={active === 'about' ? 'page' : undefined}>
+            <a href="#about" onClick={scrollHashLink('#about')} className={linkClass('about')} aria-current={active === 'about' ? 'page' : undefined}>
               About
-            </Link>
+            </a>
             <div className="relative" ref={servicesRef}>
               <button
                 onClick={() => setServicesOpen((prev) => !prev)}
@@ -165,29 +176,46 @@ export default function DhronetechHeader() {
                   onMouseEnter={() => setServicesOpen(true)}
                   onMouseLeave={() => setServicesOpen(false)}
                 >
-                  {serviceItems.map((item) => (
-                    <Link
-                      key={item.label}
-                      href={item.href}
-                      onClick={() => setServicesOpen(false)}
-                      className="dt-dropdown-link"
-                      role="menuitem"
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
+                  {serviceItems.map((item) => {
+                    const isHash = item.href.startsWith('#')
+                    return isHash ? (
+                      <a
+                        key={item.label}
+                        href={item.href}
+                        onClick={(e) => {
+                          e.preventDefault()
+                          setServicesOpen(false)
+                          scrollToSection(item.href)
+                        }}
+                        className="dt-dropdown-link"
+                        role="menuitem"
+                      >
+                        {item.label}
+                      </a>
+                    ) : (
+                      <Link
+                        key={item.label}
+                        href={item.href}
+                        onClick={() => setServicesOpen(false)}
+                        className="dt-dropdown-link"
+                        role="menuitem"
+                      >
+                        {item.label}
+                      </Link>
+                    )
+                  })}
                 </div>
               )}
             </div>
-            <Link href="#projects" className={linkClass('projects')} aria-current={active === 'projects' ? 'page' : undefined}>
+            <a href="#projects" onClick={scrollHashLink('#projects')} className={linkClass('projects')} aria-current={active === 'projects' ? 'page' : undefined}>
               Our Work
-            </Link>
+            </a>
             <Link href="/academy" className={linkClass('school')}>
               The School of DhroneTech
             </Link>
-            <Link href="#contact" className={linkClass('contact')} aria-current={active === 'contact' ? 'page' : undefined}>
+            <a href="#contact" onClick={scrollHashLink('#contact')} className={linkClass('contact')} aria-current={active === 'contact' ? 'page' : undefined}>
               Contact
-            </Link>
+            </a>
           </nav>
 
           <Link
@@ -248,13 +276,17 @@ export default function DhronetechHeader() {
                 >
                   Home
                 </Link>
-                <Link
+                <a
                   href="#about"
                   className="dt-mobile-menu-link"
-                  onClick={() => setOpen(false)}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    setOpen(false)
+                    scrollToSection('#about')
+                  }}
                 >
                   About
-                </Link>
+                </a>
                 <button
                   onClick={() => setMobileServicesOpen((prev) => !prev)}
                   className={`dt-mobile-menu-link flex items-center justify-between w-full ${mobileServicesOpen ? 'dt-mobile-menu-link-active' : ''}`}
@@ -263,28 +295,49 @@ export default function DhronetechHeader() {
                 </button>
                 {mobileServicesOpen && (
                   <div className="pl-4 space-y-1 border-l-2 border-[var(--dt-blue-500)]/30">
-                    {serviceItems.map((item) => (
-                      <Link
-                        key={item.label}
-                        href={item.href}
-                        className="dt-dropdown-link pl-2"
-                        onClick={() => {
-                          setOpen(false)
-                          setMobileServicesOpen(false)
-                        }}
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
+                    {serviceItems.map((item) => {
+                      const isHash = item.href.startsWith('#')
+                      return isHash ? (
+                        <a
+                          key={item.label}
+                          href={item.href}
+                          className="dt-dropdown-link pl-2"
+                          onClick={(e) => {
+                            e.preventDefault()
+                            setOpen(false)
+                            setMobileServicesOpen(false)
+                            scrollToSection(item.href)
+                          }}
+                        >
+                          {item.label}
+                        </a>
+                      ) : (
+                        <Link
+                          key={item.label}
+                          href={item.href}
+                          className="dt-dropdown-link pl-2"
+                          onClick={() => {
+                            setOpen(false)
+                            setMobileServicesOpen(false)
+                          }}
+                        >
+                          {item.label}
+                        </Link>
+                      )
+                    })}
                   </div>
                 )}
-                <Link
+                <a
                   href="#projects"
                   className="dt-mobile-menu-link"
-                  onClick={() => setOpen(false)}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    setOpen(false)
+                    scrollToSection('#projects')
+                  }}
                 >
                   Our Work
-                </Link>
+                </a>
                 <Link
                   href="/academy"
                   className="dt-mobile-menu-link"
@@ -292,13 +345,17 @@ export default function DhronetechHeader() {
                 >
                   The School of DhroneTech
                 </Link>
-                <Link
+                <a
                   href="#contact"
                   className="dt-mobile-menu-link"
-                  onClick={() => setOpen(false)}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    setOpen(false)
+                    scrollToSection('#contact')
+                  }}
                 >
                   Contact
-                </Link>
+                </a>
                 <Link
                   href="/contact"
                   className="dt-btn dt-btn-navy mt-4 w-full justify-center px-5 py-2.5"
