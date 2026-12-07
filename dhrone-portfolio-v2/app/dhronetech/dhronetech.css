@@ -1046,8 +1046,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 8px 12px;
+  gap: 6px;
+  padding: 8px 10px;
   background: #12234F;
   background: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(6px);
@@ -1061,7 +1061,7 @@
 }
 .dt-projects-title {
   color: var(--dt-white);
-  font-size: 15px;
+  font-size: clamp(11.5px, 0.95vw, 13px);
   font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
@@ -1071,7 +1071,7 @@
 }
 .dt-projects-label {
   color: #8FB0FF;
-  font-size: 12px;
+  font-size: clamp(10.5px, 0.85vw, 12px);
   line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
@@ -1079,19 +1079,19 @@
   margin: 0;
 }
 .dt-projects-arrow-circle {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.14);
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
+  flex: none;
   color: var(--dt-white);
 }
 .dt-projects-arrow-circle svg {
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
 }
 
 .dt-projects-controls {
@@ -1134,28 +1134,40 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.75);
-  background: transparent;
-  color: var(--dt-white);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.04);
+  color: #FFFFFF;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   cursor: pointer;
-  transition: opacity 0.2s ease, border-color 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 .dt-projects-arrow svg {
   width: 16px;
   height: 16px;
 }
-.dt-projects-arrow-disabled,
 .dt-projects-arrow[aria-disabled='true'] {
-  opacity: 0.4;
-  cursor: not-allowed;
+  cursor: default;
   pointer-events: none;
+}
+.dt-projects-arrow:not([aria-disabled='true']):hover {
+  background: rgba(255, 255, 255, 0.14);
 }
 .dt-projects-arrow:focus-visible {
   outline: 2px solid #F5B921;
   outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dt-projects-arrow:not([aria-disabled='true']):hover svg {
+    transition: transform 0.2s ease;
+  }
+  .dt-projects-arrow:not([aria-disabled='true']):first-child:hover svg {
+    transform: translateX(-2px);
+  }
+  .dt-projects-arrow:not([aria-disabled='true']):last-child:hover svg {
+    transform: translateX(2px);
+  }
 }
 

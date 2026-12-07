@@ -3,7 +3,7 @@
 import { useState, useCallback, useEffect, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { FiArrowRight, FiChevronLeft, FiChevronRight } from 'react-icons/fi'
+import { FiArrowLeft, FiArrowRight } from 'react-icons/fi'
 import { dhronetechContent } from '@/app/data/dhronetech'
 import { projects } from '@/app/data/projects'
 
@@ -38,6 +38,8 @@ export default function ProjectsCarousel() {
     if (pitch <= 0) return
     const idx = Math.round(el.scrollLeft / pitch)
     setCurrentIndex(Math.max(0, Math.min(idx, maxIndex)))
+    setCanPrev(el.scrollLeft > 1)
+    setCanNext(el.scrollLeft + el.clientWidth + 1 < el.scrollWidth)
   }, [maxIndex, trackPitch])
 
   const scrollToIndex = useCallback(
@@ -85,17 +87,19 @@ export default function ProjectsCarousel() {
     }
   }
 
-  const canPrev = currentIndex > 0
-  const canNext = currentIndex < maxIndex
+  const [canPrev, setCanPrev] = useState(false)
+  const [canNext, setCanNext] = useState(false)
 
   const [h2First, h2Rest] = projectsSection.h2
-  const [h2RestFirst, h2RestSecond] = h2Rest.split(' ')
 
   return (
     <section
       id="projects"
       className="dt-section relative overflow-hidden"
-      style={{ backgroundColor: 'var(--dt-navy-900)' }}
+      style={{
+        backgroundImage:
+          'radial-gradient(ellipse 55% 85% at 14% 42%, rgba(46,107,255,0.32) 0%, rgba(46,107,255,0.12) 38%, rgba(46,107,255,0) 70%),radial-gradient(ellipse 40% 70% at 88% 105%, rgba(31,91,255,0.20) 0%, rgba(31,91,255,0) 65%),linear-gradient(115deg, #071636 0%, #0B2358 48%, #08193F 100%)',
+      }}
       aria-labelledby="projects-title"
       onKeyDown={handleKeyDown}
     >
@@ -105,9 +109,7 @@ export default function ProjectsCarousel() {
             <p className="dt-projects-eyebrow">{projectsSection.eyebrow}</p>
             <h2 id="projects-title" className="dt-projects-h2">
               <span className="dt-projects-h2-line">{h2First}</span>
-              <span className="dt-projects-h2-line">
-                {h2RestFirst} <span className="dt-projects-h2-gold">{h2RestSecond}</span>
-              </span>
+              <span className="dt-projects-h2-line dt-projects-h2-gold">{h2Rest}</span>
             </h2>
             <p className="dt-projects-p">{projectsSection.paragraph}</p>
             <Link href={projectsSection.cta.href} className="dt-projects-btn">
@@ -179,7 +181,7 @@ export default function ProjectsCarousel() {
                   aria-label="Previous project"
                   className={`dt-projects-arrow ${!canPrev ? 'dt-projects-arrow-disabled' : ''}`}
                 >
-                  <FiChevronLeft size={16} />
+                  <FiArrowLeft size={16} strokeWidth={2} />
                 </button>
                 <button
                   onClick={() => canNext && scrollToIndex(currentIndex + 1)}
@@ -188,7 +190,7 @@ export default function ProjectsCarousel() {
                   aria-label="Next project"
                   className={`dt-projects-arrow ${!canNext ? 'dt-projects-arrow-disabled' : ''}`}
                 >
-                  <FiChevronRight size={16} />
+                  <FiArrowRight size={16} strokeWidth={2} />
                 </button>
               </div>
             </div>
