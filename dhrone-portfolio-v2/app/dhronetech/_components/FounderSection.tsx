@@ -19,7 +19,11 @@ export default function FounderSection() {
   }, [])
 
   const founderSrc = founderCutout ? '/images/dhronetech/founder.webp' : assets.founder
-  const founderFit = founderCutout ? 'object-contain object-bottom' : 'object-cover object-top'
+  const founderFit = founderCutout ? 'object-contain object-bottom' : 'object-cover'
+  const founderObjectPosition = founderCutout ? '50% 100%' : '50% 10%'
+  const founderMask = founderCutout
+    ? 'none'
+    : 'linear-gradient(to right, transparent 0%, #000 32%), linear-gradient(to bottom, transparent 0%, #000 24%)'
 
   return (
     <section
@@ -29,103 +33,86 @@ export default function FounderSection() {
       aria-labelledby="founder-title"
     >
       <div className="dt-container-lg">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
-          <article className="dt-card-navy relative overflow-hidden rounded-3xl min-h-[340px] p-8 lg:p-10">
-            <div
-              className="absolute inset-0 bg-gradient-to-br from-[var(--dt-blue-500)]/10 via-transparent to-transparent"
-              aria-hidden="true"
-            />
-            <div className="relative z-10 max-w-full lg:max-w-[58%]">
-              <p className="dt-eyebrow" style={{ color: 'var(--dt-gold-500)' }}>{founder.eyebrow}</p>
-              <h2 id="founder-title" className="text-2xl font-bold text-white mb-4">{founder.name}</h2>
-              <p className="text-white/85 text-lg leading-relaxed mb-8">{founder.text}</p>
-              <Link href={founder.cta.href} className="dt-btn dt-btn-primary">
+        <div className="dt-founder-row">
+          {/* Founder card */}
+          <article className="dt-founder-card">
+            <div className="dt-founder-text">
+              <p className="dt-founder-eyebrow">
+                <span className="dt-founder-eyebrow-line" aria-hidden="true"></span>
+                {founder.eyebrow}
+              </p>
+              <h2 id="founder-title" className="dt-founder-name">
+                {founder.name}
+              </h2>
+              <p className="dt-founder-desc">{founder.text}</p>
+              <Link href={founder.cta.href} className="dt-founder-btn">
                 {founder.cta.label}
-                <FiArrowRight size={18} />
+                <FiArrowRight size={14} />
               </Link>
             </div>
-            <div className="hidden lg:block absolute bottom-0 right-0 w-[42%] h-[88%]">
+            <div className="dt-founder-photo">
               <Image
                 src={founderSrc}
                 alt=""
                 fill
-                className={`${founderFit} rounded-tl-[2rem]`}
-                style={{ objectPosition: 'top center' }}
-              />
-            </div>
-            <div className="lg:hidden relative mt-6 w-full h-[260px]">
-              <Image
-                src={founderSrc}
-                alt=""
-                fill
-                className={`${founderFit} rounded-tl-[2rem]`}
-                style={{ objectPosition: 'top center' }}
+                sizes="(min-width:1100px) 20vw, 50vw"
+                className={founderFit}
+                style={{
+                  objectPosition: founderObjectPosition,
+                  maskImage: founderMask,
+                  WebkitMaskImage: founderMask,
+                  maskComposite: founderCutout ? 'auto' : 'intersect',
+                  WebkitMaskComposite: founderCutout ? 'auto' : 'source-in',
+                }}
               />
             </div>
           </article>
 
-          <article className="dt-card p-8 lg:p-10 flex flex-col justify-between">
-            <div>
-              <p className="dt-eyebrow">{testimonial.eyebrow}</p>
-              <div className="flex items-start gap-4 mt-6">
-                <FaQuoteLeft
-                  size={32}
-                  className="text-[var(--dt-blue-500)] flex-shrink-0 mt-1"
-                  aria-hidden="true"
-                />
-                <blockquote className="flex-1">
-                  <p className="text-lg lg:text-xl text-[var(--dt-text-dark)] leading-relaxed italic">&ldquo;{testimonial.quote}&rdquo;</p>
-                  <footer className="mt-4 text-[var(--dt-text-muted)]">— {testimonial.attribution}</footer>
-                </blockquote>
+          {/* Testimonial card */}
+          <article className="dt-testimonial-card">
+            <div className="dt-testimonial-content">
+              <p className="dt-testimonial-eyebrow">
+                <span className="dt-testimonial-eyebrow-line" aria-hidden="true"></span>
+                {testimonial.eyebrow}
+              </p>
+              <div className="dt-testimonial-quote">
+                <FaQuoteLeft size={30} className="dt-testimonial-quote-mark" aria-hidden="true" />
+                <p className="dt-testimonial-text">{testimonial.quote}</p>
               </div>
-            </div>
-            <div className="flex gap-2 mt-8 justify-center" role="tablist" aria-label="Testimonial pagination">
-              <button
-                role="tab"
-                aria-selected={true}
-                aria-label="Testimonial 1"
-                className="dt-dot dt-dot-active"
-                style={{ background: 'var(--dt-blue-500)' }}
-              />
+              <p className="dt-testimonial-attribution">— {testimonial.attribution}</p>
             </div>
           </article>
 
-          <article className="dt-card-navy p-8 lg:p-10 relative overflow-hidden rounded-3xl">
-            <div className="absolute inset-0">
+          {/* Contact card */}
+          <article className="dt-contact-card">
+            <div className="dt-contact-bg">
               <Image
                 src={assets.contactBg}
                 alt=""
                 fill
+                sizes="(min-width:1100px) 32vw, 100vw"
                 className="object-cover"
-                priority
+                style={{ objectPosition: 'right center' }}
               />
-              <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, rgba(6,18,46,0.85), rgba(11,31,75,0.6))' }} />
+              <div className="dt-contact-overlay" aria-hidden="true" />
             </div>
-            <div className="relative z-10">
-              <h2 className="text-2xl font-bold text-[var(--dt-gold-500)] mb-4">{contact.title}</h2>
-              <p className="text-white/80 text-lg leading-relaxed mb-8">{contact.text}</p>
-              <div className="space-y-4 mb-8">
+            <div className="dt-contact-content">
+              <h2 className="dt-contact-title">{contact.title}</h2>
+              <p className="dt-contact-text">{contact.text}</p>
+              <div className="dt-contact-rows">
                 {contact.rows.map((row) => (
-                  <a
-                    key={row.icon}
-                    href={row.href}
-                    className="flex items-center gap-3 text-white/90 hover:text-white transition-colors"
-                  >
-                    <span className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-[var(--dt-gold-500)]">
-                      {row.icon === 'phone' && (
-                        <FiPhone size={20} />
-                      )}
-                      {row.icon === 'mail' && (
-                        <FiMail size={20} />
-                      )}
+                  <a key={row.icon} href={row.href} className="dt-contact-row">
+                    <span className="dt-contact-row-icon">
+                      {row.icon === 'phone' && <FiPhone size={15} />}
+                      {row.icon === 'mail' && <FiMail size={15} />}
                     </span>
-                    <span className="text-base font-medium">{row.text}</span>
+                    <span className="dt-contact-row-text">{row.text}</span>
                   </a>
                 ))}
               </div>
-              <Link href={contact.cta.href} className="dt-btn dt-btn-primary w-full lg:w-auto justify-center">
+              <Link href={contact.cta.href} className="dt-contact-btn">
                 {contact.cta.label}
-                <FiArrowRight size={18} />
+                <FiArrowRight size={14} />
               </Link>
             </div>
           </article>
@@ -134,5 +121,3 @@ export default function FounderSection() {
     </section>
   )
 }
-
-
